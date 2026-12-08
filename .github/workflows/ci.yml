@@ -46,6 +46,7 @@ jobs:
           - windows-latest
           - macos-latest
           - ubuntu-22.04
+          - ubuntu-26.04-arm
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
