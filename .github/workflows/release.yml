@@ -39,10 +39,14 @@ jobs:
             os: macos-latest
             args: "--target universal-apple-darwin"
             rust_targets: "aarch64-apple-darwin,x86_64-apple-darwin"
-          - name: Linux
+          - name: Linux x64
             os: ubuntu-22.04
-            args: ""
-            rust_targets: ""
+            args: "--target x86_64-unknown-linux-gnu"
+            rust_targets: "x86_64-unknown-linux-gnu"
+          - name: Linux ARM64
+            os: ubuntu-22.04-arm
+            args: "--target aarch64-unknown-linux-gnu"
+            rust_targets: "aarch64-unknown-linux-gnu"
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
@@ -141,9 +145,12 @@ jobs:
               *-setup.exe)                 new="YTubic_${version}_Windows_x64_Setup.exe" ;;
               *.app.tar.gz)                new="YTubic_${version}_macOS_Universal.app.tar.gz" ;;
               *.dmg)                       new="YTubic_${version}_macOS_Universal.dmg" ;;
-              *.AppImage)                  new="YTubic_${version}_Linux_x86_64.AppImage" ;;
-              *.deb)                       new="YTubic_${version}_Linux_x86_64.deb" ;;
-              *.rpm)                       new="YTubic_${version}_Linux_x86_64.rpm" ;;
+              *_aarch64.AppImage) new="YTubic_${version}_Linux_aarch64.AppImage" ;;
+              *_arm64.deb)        new="YTubic_${version}_Linux_aarch64.deb" ;;
+              *.aarch64.rpm)      new="YTubic_${version}_Linux_aarch64.rpm" ;;
+              *.AppImage)        new="YTubic_${version}_Linux_x86_64.AppImage" ;;
+              *.deb)             new="YTubic_${version}_Linux_x86_64.deb" ;;
+              *.rpm)             new="YTubic_${version}_Linux_x86_64.rpm" ;;
               *)                           echo "skipping unrecognized asset: $name"; continue ;;
             esac
             # `[ ... ] && continue` would abort the whole step under `set -e`
