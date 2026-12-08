@@ -45,7 +45,7 @@ jobs:
             args: "--target x86_64-unknown-linux-gnu"
             rust_targets: "x86_64-unknown-linux-gnu"
           - name: Linux ARM64
-            os: ubuntu-22.04-arm
+            os: ubuntu-26.04-arm
             args: "--target aarch64-unknown-linux-gnu"
             rust_targets: "aarch64-unknown-linux-gnu"
     runs-on: ${{ matrix.os }}
